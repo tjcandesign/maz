@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mazatlan Visitor Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --sand: #F5F0E8;
+    --ocean: #1A6B8A;
+    --ocean-light: #2A8FB0;
+    --sunset: #E8734A;
+    --sunset-light: #F09A7A;
+    --gold: #D4A843;
+    --gold-light: #E8C96A;
+    --coral: #E85D6C;
+    --teal: #2AAA8A;
+    --dark: #1C2D3A;
+    --muted: #5A7283;
+    --white: #FFFFFF;
+    --card-bg: #FFFFFFEE;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--sand);
+    color: var(--dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(135deg, #0D3B4F 0%, #1A6B8A 30%, #E8734A 70%, #D4A843 100%);
+    overflow: hidden;
+    padding: 2rem;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse at 20% 80%, rgba(232,115,74,0.3) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(26,107,138,0.4) 0%, transparent 50%);
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    color: white;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+  }
+
+  .hero .subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: rgba(255,255,255,0.9);
+    font-weight: 300;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .hero .tagline {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.75);
+    max-width: 500px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.7);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    animation: bounce 2s infinite;
+  }
+
+  .scroll-hint::after {
+    content: '↓';
+    display: block;
+    font-size: 1.4rem;
+    margin-top: 0.25rem;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ── Navigation ── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(28,45,58,0.95);
+    backdrop-filter: blur(10px);
+    padding: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  .nav a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 1rem 1.1rem;
+    white-space: nowrap;
+    transition: all 0.3s;
+    border-bottom: 2px solid transparent;
+  }
+
+  .nav a:hover, .nav a.active {
+    color: white;
+    border-bottom-color: var(--sunset);
+  }
+
+  /* ── Sections ── */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: var(--ocean);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-header .accent-line {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--sunset), var(--gold));
+    margin: 0.75rem auto;
+    border-radius: 2px;
+  }
+
+  .section-header p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--ocean);
+    margin-bottom: 1rem;
+  }
+
+  .card p, .card li {
+    color: var(--dark);
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  .card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .card ul li {
+    padding: 0.4rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+  }
+
+  .card ul li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--sunset);
+    font-weight: bold;
+  }
+
+  /* ── Itinerary ── */
+  .itinerary-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .day-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.04);
+    display: grid;
+    grid-template-columns: auto 1fr;
+  }
+
+  .day-label {
+    background: linear-gradient(135deg, var(--ocean), var(--ocean-light));
+    color: white;
+    padding: 1.5rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 90px;
+    text-align: center;
+  }
+
+  .day-label .day-name {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.8;
+  }
+
+  .day-label .day-date {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1;
+    margin: 0.25rem 0;
+  }
+
+  .day-label .day-month {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.8;
+  }
+
+  .day-content {
+    padding: 1.5rem;
+  }
+
+  .day-content h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--ocean);
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .day-content p {
+    font-size: 0.9rem;
+    color: var(--dark);
+    line-height: 1.7;
+  }
+
+  .day-extras {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .day-extras span {
+    display: inline-block;
+    background: var(--sand);
+    color: var(--muted);
+    font-size: 0.8rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    margin: 0.2rem 0.2rem 0.2rem 0;
+  }
+
+  /* ── Weekly Grid ── */
+  .weekly-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .weekly-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+
+  .weekly-card-header {
+    padding: 1rem 1.5rem;
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .weekly-card-header .emoji { font-size: 1.3rem; }
+
+  .weekly-card-body {
+    padding: 1rem 1.5rem 1.5rem;
+  }
+
+  .weekly-item {
+    padding: 0.5rem 0;
+    font-size: 0.88rem;
+    color: var(--dark);
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    line-height: 1.5;
+  }
+
+  .weekly-item:last-child { border-bottom: none; }
+
+  .day-mon .weekly-card-header { background: linear-gradient(135deg, #E8734A, #F09A7A); }
+  .day-tue .weekly-card-header { background: linear-gradient(135deg, #1A6B8A, #2A8FB0); }
+  .day-wed .weekly-card-header { background: linear-gradient(135deg, #2AAA8A, #3DC9A6); }
+  .day-thu .weekly-card-header { background: linear-gradient(135deg, #D4A843, #E8C96A); }
+  .day-fri .weekly-card-header { background: linear-gradient(135deg, #E85D6C, #F08A94); }
+  .day-sat .weekly-card-header { background: linear-gradient(135deg, #7B68EE, #9D8FFF); }
+  .day-sun .weekly-card-header { background: linear-gradient(135deg, #1A6B8A, #E8734A); }
+
+  /* ── Specials ── */
+  .specials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+
+  .special-item {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    border-left: 4px solid var(--gold);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  /* ── Activities ── */
+  .activities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .activity-category {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 1.75rem;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  }
+
+  .activity-category h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--ocean);
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .activity-category h3 .icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .activity-item {
+    padding: 0.45rem 0;
+    font-size: 0.88rem;
+    color: var(--dark);
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    line-height: 1.5;
+  }
+
+  .activity-item:last-child { border-bottom: none; }
+
+  .activity-item .note {
+    display: block;
+    color: var(--muted);
+    font-size: 0.82rem;
+    margin-top: 0.15rem;
+    font-style: italic;
+  }
+
+  /* ── Museums ── */
+  .museum-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .museum-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 1.75rem;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.04);
+    transition: transform 0.2s;
+  }
+
+  .museum-card:hover { transform: translateY(-2px); }
+
+  .museum-card h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--ocean);
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .museum-card p {
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  /* ── Events ── */
+  .events-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+
+  .event-item {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .event-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+
+  .event-info h4 {
+    font-size: 0.95rem;
+    color: var(--dark);
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+
+  .event-info p {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  /* ── Info Banner ── */
+  .info-banner {
+    background: linear-gradient(135deg, var(--ocean), var(--ocean-light));
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+  }
+
+  .info-banner a {
+    color: var(--gold-light);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 3rem 1.5rem;
+    font-size: 0.85rem;
+  }
+
+  .footer a { color: var(--gold-light); text-decoration: none; }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    section { padding: 3rem 1rem; }
+    .day-card { grid-template-columns: 1fr; }
+    .day-label {
+      flex-direction: row;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      min-width: auto;
+    }
+    .weekly-grid { grid-template-columns: 1fr; }
+    .nav a { font-size: 0.75rem; padding: 0.85rem 0.75rem; }
+  }
+
+  /* ── Smooth scroll ── */
+  html { scroll-behavior: smooth; }
+
+  /* ── Brewery callout ── */
+  .brewery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .brewery-item {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    font-size: 0.9rem;
+    text-align: center;
+    border-top: 3px solid var(--gold);
+  }
+  .brewery-item strong { color: var(--ocean); }
+  .brewery-item p { color: var(--muted); font-size: 0.82rem; margin-top: 0.3rem; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<div class="hero">
+  <div class="hero-content">
+    <h1>Mazatl&aacute;n</h1>
+    <div class="subtitle">Visitor Guide 2026</div>
+    <div class="tagline">Your personal insider's guide to Centro, the Malec&oacute;n, hidden gems, and the best of Pacific coast living.</div>
+  </div>
+  <div class="scroll-hint">EXPLORE</div>
+</div>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#arrival">Arrival</a>
+    <a href="#itinerary">Itinerary</a>
+    <a href="#specials">Specials</a>
+    <a href="#weekly">Weekly Guide</a>
+    <a href="#activities">Things to Do</a>
+    <a href="#museums">Museums</a>
+    <a href="#events">Annual Events</a>
+  </div>
+</nav>
+
+<!-- ═══════════ ARRIVAL ═══════════ -->
+<section id="arrival">
+  <div class="section-header">
+    <h2>Getting to Centro</h2>
+    <div class="accent-line"></div>
+    <p>Everything you need for a smooth arrival from the airport to the apartment</p>
+  </div>
+
+  <div class="card">
+    <h3>Airport to Apartment</h3>
+    <ul>
+      <li>From baggage claim, turn right. Almost immediately on the right is where you order your taxi. Credit cards accepted.</li>
+      <li>Tell them you are going to <strong>Centro</strong> (the charge is calculated by Zone &mdash; Centro is a Zone). In April 2025 the fee was <strong>$510P</strong>. They will give you a ticket.</li>
+      <li>Go outside and on your left is the taxi line. Give them the ticket. Tell the taxi driver the address and off you go!</li>
+      <li>Our address is <strong>Calle Constitution #715, Centro</strong>. #715 is in between streets (calles) Benito Juarez and Aquiles Serdan. We will meet you outside of the apartment. 20&ndash;30 min drive.</li>
+      <li>50 pesos tip is plenty &mdash; we will have that for the driver.</li>
+      <li>The only airport bathroom is in baggage claim, about a 6&ndash;10 minute walk from the plane.</li>
+    </ul>
+  </div>
+
+  <div class="info-banner">
+    Check <a href="https://mazatlanlife.com" target="_blank">mazatlanlife.com</a> for live music, gallery &amp; theater info/locations, event notices, and additional details of ongoing events.
+  </div>
+</section>
+
+<!-- ═══════════ ITINERARY ═══════════ -->
+<section id="itinerary">
+  <div class="section-header">
+    <h2>Melissa &amp; TJ Visit 2026</h2>
+    <div class="accent-line"></div>
+    <p>Your day-by-day itinerary &mdash; Feb 27 to Mar 4</p>
+  </div>
+
+  <div class="itinerary-grid">
+
+    <!-- Fri Feb 27 -->
+    <div class="day-card">
+      <div class="day-label">
+        <span class="day-name">Friday</span>
+        <span class="day-date">27</span>
+        <span class="day-month">Feb</span>
+      </div>
+      <div class="day-content">
+        <h4>Arrival Day</h4>
+        <p>Arrive ~1:00 ish. Mom/dad will meet you at the apartment. Settle into apartment; get lay of the land.</p>
+        <p style="margin-top:0.5rem"><strong>Gastronomy Tour 5:00</strong> &mdash; Meet mom/dad at Plaza Machado by the map and we will walk together to food tour. Meet at 4:40 the latest. Tour is 3 hours.</p>
+        <div class="day-extras">
+          <span>Sunset dinner on the beach at Fisherman's</span>
+          <span>Shrimp ladies then lunch/dinner across the street</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sat Feb 28 -->
+    <div class="day-card">
+      <div class="day-label">
+        <span class="day-name">Saturday</span>
+        <span class="day-date">28</span>
+        <span class="day-month">Feb</span>
+      </div>
+      <div class="day-content">
+        <h4>Exploring Day</h4>
+        <p>Yoga at 9:00. Cliffdiver plaza at night for junk food.</p>
+        <div class="day-extras">
+          <span>Walk the Malecon day and night</span>
+          <span>See the condo progress!</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sun Mar 1 -->
+    <div class="day-card">
+      <div class="day-label" style="background: linear-gradient(135deg, var(--teal), #3DC9A6);">
+        <span class="day-name">Sunday</span>
+        <span class="day-date">1</span>
+        <span class="day-month">Mar</span>
+      </div>
+      <div class="day-content">
+        <h4>Relaxation Day</h4>
+        <p>3:00&ndash;5:00 Rummikube</p>
+        <div class="day-extras">
+          <span>Pulmonia tour with Jorge</span>
+          <span>Mexican pottery &amp; address numbers at Shark Dean</span>
+          <span>Charly's hot dogs</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mon Mar 2 -->
+    <div class="day-card">
+      <div class="day-label" style="background: linear-gradient(135deg, var(--sunset), var(--sunset-light));">
+        <span class="day-name">Monday</span>
+        <span class="day-date">2</span>
+        <span class="day-month">Mar</span>
+      </div>
+      <div class="day-content">
+        <h4>Stone Island Adventure</h4>
+        <p>Pilates at 8:30. Leave for Stone Island at 10:30. Light dinner at El Tunel.</p>
+        <div class="day-extras">
+          <span>Walk Angel Flores at night by colorful houses</span>
+          <span>Look at our TV/Netflix</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tue Mar 3 -->
+    <div class="day-card">
+      <div class="day-label" style="background: linear-gradient(135deg, var(--gold), var(--gold-light));">
+        <span class="day-name">Tuesday</span>
+        <span class="day-date">3</span>
+        <span class="day-month">Mar</span>
+      </div>
+      <div class="day-content">
+        <h4>El Faro &amp; Culture</h4>
+        <p>Walk to and up El Faro. Cliff divers. Nidart art gallery. 6:15 reservations at Patio Escobedo.</p>
+      </div>
+    </div>
+
+    <!-- Wed Mar 4 -->
+    <div class="day-card">
+      <div class="day-label" style="background: linear-gradient(135deg, var(--muted), #7A95A8);">
+        <span class="day-name">Wednesday</span>
+        <span class="day-date">4</span>
+        <span class="day-month">Mar</span>
+      </div>
+      <div class="day-content">
+        <h4>Departure Day</h4>
+        <p>Mom/dad leave for airport at 6:30. I can arrange your ride to the airport if you'd like.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ SPECIALS ═══════════ -->
+<section id="specials">
+  <div class="section-header">
+    <h2>Everyday Food &amp; Drink Specials</h2>
+    <div class="accent-line"></div>
+    <p>Recurring deals around town &mdash; differs between high and low season (2026 season confirmed)</p>
+  </div>
+
+  <div class="specials-grid">
+    <div class="special-item">45P Ballenas &mdash; Thur., Fri., Sat., 7&ndash;11 pm, Sinaloense Olas Altas</div>
+    <div class="special-item">2x1 beers at Joe's Oyster Bar</div>
+    <div class="special-item">2x1 Margs, 4&ndash;6, Topolo</div>
+    <div class="special-item">2x1 meals, beer &amp; mixed drinks, 1&ndash;2 at many restaurants</div>
+    <div class="special-item">Daily set meals, 3&ndash;6, Los Zarapes</div>
+    <div class="special-item">Nightly food trucks at Clavadista plaza</div>
+  </div>
+</section>
+
+<!-- ═══════════ WEEKLY GUIDE ═══════════ -->
+<section id="weekly">
+  <div class="section-header">
+    <h2>Weekly Activities Guide</h2>
+    <div class="accent-line"></div>
+    <p>A sampling of what's happening each day &mdash; check <a href="https://mazatlanlife.com" target="_blank" style="color:var(--ocean)">mazatlanlife.com</a> for live music &amp; the latest updates</p>
+  </div>
+
+  <div class="weekly-grid">
+
+    <!-- Monday -->
+    <div class="weekly-card day-mon">
+      <div class="weekly-card-header"><span class="emoji">🌅</span> Monday</div>
+      <div class="weekly-card-body">
+        <div class="weekly-item">2x1 pizza, side pasta, $350P &mdash; La Mona</div>
+        <div class="weekly-item">Gran Plaza Cinepolis (has English movies)</div>
+        <div class="weekly-item">Trivia, 6:00, Friends Diner</div>
+        <div class="weekly-item">Lawn Movie Night, 8:30, La Roosevelt &mdash; Movies in English</div>
+      </div>
+    </div>
+
+    <!-- Tuesday -->
+    <div class="weekly-card day-tue">
+      <div class="weekly-card-header"><span class="emoji">🌊</span> Tuesday</div>
+      <div class="weekly-card-body">
+        <div class="weekly-item">2x1 tacos al pastor &mdash; Bandido's on Aleman</div>
+        <div class="weekly-item">2x1 pizza &amp; side pasta, $350P &mdash; La Mona</div>
+        <div class="weekly-item">Smoked Prime Rib, 2 &amp; 5 seatings, need res. &mdash; Austin BBQ</div>
+      </div>
+    </div>
+
+    <!-- Wednesday -->
+    <div class="weekly-card day-wed">
+      <div class="weekly-card-header"><span class="emoji">🎷</span> Wednesday</div>
+      <div class="weekly-card-body">
+        <div class="weekly-item">Weekly Jazz Jam &mdash; Mazatlan Film &amp; Theater / El Recreo, 5&ndash;7 pm</div>
+        <div class="weekly-item">Salsa Dancing, 8:00 &mdash; Azul Cantina Fina</div>
+        <div class="weekly-item">Live music, 2x1 margs, 5:30&ndash;7:30 &mdash; La Molcajeteria</div>
+      </div>
+    </div>
+
+    <!-- Thursday -->
+    <div class="weekly-card day-thu">
+      <div class="weekly-card-header"><span class="emoji">🎶</span> Thursday</div>
+      <div class="weekly-card-body">
+        <div class="weekly-item">Cribbage, 1:30 &mdash; Fat Fish</div>
+        <div class="weekly-item">Centro Lunch grp, noon (FB grp, must RSVP)</div>
+        <div class="weekly-item">Latin dancing &amp; music, need res. &mdash; Fat Fish</div>
+        <div class="weekly-item">Danz&oacute;n, 5&ndash;7:00, Plazuela Zaragoza (2nd Thu. of month)</div>
+        <div class="weekly-item">2x1 tacos al pastor &mdash; Bandido's on Aleman</div>
+        <div class="weekly-item">2x1 bread, 3x2 pastries &mdash; Casa Hinde</div>
+        <div class="weekly-item">Steak night at Roy's &mdash; Rib eye $239P</div>
+        <div class="weekly-item">La Siesta Happy Hour 4&ndash;7</div>
+        <div class="weekly-item">Plazuelo Machado Market, 6:00 on</div>
+      </div>
+    </div>
+
+    <!-- Friday -->
+    <div class="weekly-card day-fri">
+      <div class="weekly-card-header"><span class="emoji">🎉</span> Friday</div>
+      <div class="weekly-card-body">
+        <div class="weekly-item">Bingo, 1:00 &mdash; Los Zarapes</div>
+        <div class="weekly-item">Expats meet up, 4:00 &mdash; El Cielo</div>
+        <div class="weekly-item">Centro Artwalk, 4&ndash;8:00 pm (1st Fri of month; 2x/mo in high season)</div>
+        <div class="weekly-item">DJ Salsa &amp; Cumbia, 2x1 Margs &mdash; La Molcajeteria</div>
+        <div class="weekly-item">Double Pour Wine Fridays, 7 pm &mdash; Water's Edge Bistro</div>
+        <div class="weekly-item">La Siesta Happy Hour 4&ndash;7</div>
+      </div>
+    </div>
+
+    <!-- Saturday -->
+    <div class="weekly-card day-sat">
+      <div class="weekly-card-header"><span class="emoji">☀️</span> Saturday</div>
+      <div class="weekly-card-body">
+        <div class="weekly-item">Weekend breakfast at La Molcajeteria</div>
+        <div class="weekly-item">Famous breakfast buffet, 9&ndash;12 &mdash; Gaviana Resort (live sax)</div>
+        <div class="weekly-item">Plazuelo Machado Market, 6:00</div>
+        <div class="weekly-item">Golden Zone Market Charity Group, 9&ndash;noon &mdash; Lucky B's patio</div>
+        <div class="weekly-item">Organic Farmers Market, 8&ndash;noon &mdash; Plaza Zaragoza</div>
+        <div class="weekly-item">La Puntilla 3x2 breakfast buffet</div>
+        <div class="weekly-item">Taco Buffet, 1&ndash;4 &mdash; Fisherman's (reservation needed)</div>
+        <div class="weekly-item">Centro Conversation Club, 4:00 &mdash; El Cielo, Machado</div>
+        <div class="weekly-item">Cribbage Tournament, 12:30 &mdash; Friends Diner, GZ</div>
+        <div class="weekly-item">La Siesta Happy Hour 4&ndash;7</div>
+      </div>
+    </div>
+
+    <!-- Sunday -->
+    <div class="weekly-card day-sun">
+      <div class="weekly-card-header"><span class="emoji">🌴</span> Sunday</div>
+      <div class="weekly-card-body">
+        <div class="weekly-item">Patio Escabeo closed on Sundays</div>
+        <div class="weekly-item">Weekend breakfast at La Molcajeteria</div>
+        <div class="weekly-item">Famous breakfast buffet, 9&ndash;12 &mdash; Gaviana Resort</div>
+        <div class="weekly-item">Plazuelo Machado Market, 6:00 on</div>
+        <div class="weekly-item">Los Zarapes, 1&ndash;11:00 &mdash; Beer $25P</div>
+        <div class="weekly-item">Monthly Nighttime Market at Parque Ciudad</div>
+        <div class="weekly-item">La Siesta Happy Hour 4&ndash;7</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ ACTIVITIES ═══════════ -->
+<section id="activities">
+  <div class="section-header">
+    <h2>Things to Do</h2>
+    <div class="accent-line"></div>
+    <p>Visitor's fun-having activities &mdash; beaches, culture, food, and adventures</p>
+  </div>
+
+  <div class="activities-grid">
+
+    <!-- Beaches & Malecon -->
+    <div class="activity-category">
+      <h3><span class="icon" style="background:#E0F4FF;">🏖️</span> Beaches &amp; Malec&oacute;n</h3>
+      <div class="activity-item">Stone Island</div>
+      <div class="activity-item">Cerritos beaches</div>
+      <div class="activity-item">Explore the Malec&oacute;n, day AND night <span class="note">Best Western to Valentinos</span></div>
+      <div class="activity-item">2 MAZ signs &mdash; better by Valentino's</div>
+      <div class="activity-item">Olas Altos Beach</div>
+      <div class="activity-item">Playa los Pinitos</div>
+      <div class="activity-item">Carpa Olivera swimming pool</div>
+      <div class="activity-item">La Clavadistas &mdash; diving cliffs <span class="note">Best to go on cruise ship days</span></div>
+      <div class="activity-item">Nightly junk food court by the cliff divers</div>
+      <div class="activity-item">Playa del Marino <span class="note">Marci's favorite sunset beach</span></div>
+      <div class="activity-item">The monuments</div>
+      <div class="activity-item">South to rocky cliffs (day only)</div>
+    </div>
+
+    <!-- Landmarks & Sightseeing -->
+    <div class="activity-category">
+      <h3><span class="icon" style="background:#FFF3E0;">🏛️</span> Landmarks &amp; Sightseeing</h3>
+      <div class="activity-item">El Faro, glass walkway, zipline <span class="note">Tallest working lighthouse in the world. Hike 515 ft up on a paved trail &amp; 350 stairs</span></div>
+      <div class="activity-item">Observatorio / Whale Museum <span class="note">2x1 on Thursday?</span></div>
+      <div class="activity-item">Sunset at Olas Altas Best Western (Freeman) rooftop <span class="note">Jalapeno Margs!</span></div>
+      <div class="activity-item">Aquarium (10&ndash;6; $360&ndash;$470P) <span class="note">Discount for 65+</span></div>
+      <div class="activity-item">Teatro's: Angela Peralto, Casa Hass, Antonio Hass</div>
+      <div class="activity-item">Plaza Machado and surrounding calles</div>
+      <div class="activity-item">The Beatles Alleyway / Liverpool Lane</div>
+      <div class="activity-item">Casa de Colores &mdash; Colorful House row on Angel Flores <span class="note">Best at night</span></div>
+      <div class="activity-item">Ice Box Hill &mdash; colorful stairs, all the ways to go up and down it</div>
+    </div>
+
+    <!-- Tours & Experiences -->
+    <div class="activity-category">
+      <h3><span class="icon" style="background:#E8F5E9;">🚐</span> Tours &amp; Experiences</h3>
+      <div class="activity-item">Take a Pulmonia ride!</div>
+      <div class="activity-item">Pulmonia Tours <span class="note">Jorge P., Freddy Bermuda, Pulmonia City Tour with Jesus, Javier Pulmonia Mazatlan</span></div>
+      <div class="activity-item">Flavorteller Food Tour or Gastronomical Ruta</div>
+      <div class="activity-item">Alan Jackson &amp; Friends show &mdash; Country &amp; 90's music <span class="note">Have not done this yet and want to!</span></div>
+      <div class="activity-item">Walk Playa Sur's rock formations and cliffs then up La Marea steps</div>
+      <div class="activity-item">Walk to La Puntilla / Virgen de Guatalupe &mdash; deckside drinks/food <span class="note">Watch the cruiseships leave the port</span></div>
+      <div class="activity-item">Catedral / Plaza Republica</div>
+      <div class="activity-item">Elmazchilo Tram Tour from Plaza Republica <span class="note">200P, Mon&ndash;Sun, 11:00, 1:30, 4:00 &mdash; Reserve: 669 313 2343</span></div>
+      <div class="activity-item">Catamaran tour/cruise (can include Deer Island)</div>
+      <div class="activity-item">Deep Sea Fishing</div>
+      <div class="activity-item">Visit nearby pueblos</div>
+    </div>
+
+    <!-- Markets & Shopping -->
+    <div class="activity-category">
+      <h3><span class="icon" style="background:#FCE4EC;">🛍️</span> Mercados &amp; Shopping</h3>
+      <div class="activity-item">Pino Suarez, Oaxacan (Feb/Mar), Zaragoza (Sat 8&ndash;noon), Sisters Park <span class="note">Zaragoza: the egg guy, the organic frozen chicken guy</span></div>
+      <div class="activity-item">Juarez Sunday flea market then Hildago Mercado</div>
+      <div class="activity-item">Shrimp Ladies &mdash; eat at restaurant across the street <span class="note">Go across street to La Ancla de Oro. They cook them and you eat them. Cheap beer!</span></div>
+      <div class="activity-item">Galleries: NidArt, Etnika, Gandarva, Athina Spa, Gallery Cafe, Michael's</div>
+      <div class="activity-item">San Francisco Quilt Shop</div>
+      <div class="activity-item">Art Walk &mdash; meet the artists</div>
+      <div class="activity-item">Book exchanges</div>
+    </div>
+
+    <!-- Fun & Games -->
+    <div class="activity-category">
+      <h3><span class="icon" style="background:#F3E5F5;">🎮</span> Fun &amp; Relaxation</h3>
+      <div class="activity-item">Need a chill, air conditioner day? Board Game Cafe</div>
+      <div class="activity-item">Hotel day pass/parties on the beach &mdash; many to choose!</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ MUSEUMS ═══════════ -->
+<section id="museums">
+  <div class="section-header">
+    <h2>Museums</h2>
+    <div class="accent-line"></div>
+    <p>Culture, history, and art throughout the city</p>
+  </div>
+
+  <div class="museum-grid">
+
+    <div class="museum-card">
+      <h4>Archaeological Museum of Mazatlan</h4>
+      <p>Calle Sixto Osuna #76, Tuesday to Sunday 9:00&ndash;6:00</p>
+    </div>
+
+    <div class="museum-card">
+      <h4>Mazatlan Art Museum</h4>
+      <p>Monthly rotating exhibits plus 3 permanent. Calle Sixto Osuna #71. Mon&ndash;Sat 9:00&ndash;2:00 &amp; 4:00&ndash;6:00</p>
+    </div>
+
+    <div class="museum-card">
+      <h4>Shell Museum</h4>
+      <p>1st floor retail, 2nd floor museum. Avenida Playa Gaviotas 407, Golden Zone</p>
+    </div>
+
+    <div class="museum-card">
+      <h4>El Rincon Pedro Infante Museum</h4>
+      <p>Famous singer and actor's home. An icon of the Golden Age of Mexican Cinema, was born here. C. Constituci&oacute;n #1108, Mon&ndash;Fri 10&ndash;3, Sun 10&ndash;2</p>
+    </div>
+
+    <div class="museum-card">
+      <h4>Mazatlan Cultural Innovation Center</h4>
+      <p>Belisario Dom&iacute;nguez #1502. Tue&ndash;Sun noon&ndash;7:30 pm. Permanent &amp; rotating exhibits. View Plaza Machado from 2nd floor!</p>
+    </div>
+
+    <div class="museum-card">
+      <h4>Museo Casa del Marino</h4>
+      <p>Next to Marci's favorite beach &mdash; beautiful vista!</p>
+    </div>
+
+    <div class="museum-card">
+      <h4>MUNBA National Whale Museum + Observatorio</h4>
+      <p>Daily 10&ndash;6, closed Monday. Purchase tickets on site. 60+ gets $100P discount. MUNBA only $300P. MUNBA + Observatorio $500P. 2x1 Thursdays?</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ ANNUAL EVENTS ═══════════ -->
+<section id="events">
+  <div class="section-header">
+    <h2>Annual Events &amp; Seasons</h2>
+    <div class="accent-line"></div>
+    <p>Recurring events and seasonal highlights throughout the year</p>
+  </div>
+
+  <div class="events-list">
+    <div class="event-item">
+      <div class="event-icon">🎭</div>
+      <div class="event-info">
+        <h4>Carnaval, Santa Semana, Motorcycle Week</h4>
+        <p>Major annual celebrations</p>
+      </div>
+    </div>
+    <div class="event-item">
+      <div class="event-icon">🎪</div>
+      <div class="event-info">
+        <h4>Festival Cultural Mazatl&aacute;n</h4>
+        <p>Between September &ndash; December</p>
+      </div>
+    </div>
+    <div class="event-item">
+      <div class="event-icon">🎻</div>
+      <div class="event-info">
+        <h4>Gordon Campbell Orchestra Series</h4>
+        <p>January &ndash; March</p>
+      </div>
+    </div>
+    <div class="event-item">
+      <div class="event-icon">🐋</div>
+      <div class="event-info">
+        <h4>Whale Season</h4>
+        <p>December &ndash; March</p>
+      </div>
+    </div>
+    <div class="event-item">
+      <div class="event-icon">🐢</div>
+      <div class="event-info">
+        <h4>Turtle Release Season</h4>
+        <p>August &ndash; December</p>
+      </div>
+    </div>
+    <div class="event-item">
+      <div class="event-icon">⚾</div>
+      <div class="event-info">
+        <h4>Venado Baseball Game</h4>
+        <p>October &ndash; December</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Craft Breweries -->
+  <div style="margin-top: 3rem;">
+    <div class="section-header">
+      <h2>Centro's Craft Breweries</h2>
+      <div class="accent-line"></div>
+    </div>
+    <div class="brewery-grid">
+      <div class="brewery-item"><strong>Tres Islas</strong><p>Indoor seating only</p></div>
+      <div class="brewery-item"><strong>La Roosevelt</strong><p>Nicest outdoor seating &amp; atmosphere</p></div>
+      <div class="brewery-item"><strong>Cerveceria Barraza</strong><p>Local craft brews</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<div class="footer">
+  <p style="margin-bottom: 0.5rem;">Made with love for the Mazatl&aacute;n crew &mdash; 2026</p>
+  <p>Source: <a href="https://docs.google.com/spreadsheets/d/1Qg-l0S3xPSHNIz6jz02X9eamxU79VUdLF2Ou0QmwIxk/edit?gid=2133148288" target="_blank">Mazatlan Visitor Guide Google Sheet</a></p>
+</div>
+
+</body>
+</html>
