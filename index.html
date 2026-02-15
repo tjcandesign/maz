@@ -42,7 +42,7 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    background: linear-gradient(135deg, #0D3B4F 0%, #1A6B8A 30%, #E8734A 70%, #D4A843 100%);
+    background: url('hero.jpg') center center / cover no-repeat;
     overflow: hidden;
     padding: 2rem;
   }
@@ -51,9 +51,13 @@
     content: '';
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
-    background:
-      radial-gradient(ellipse at 20% 80%, rgba(232,115,74,0.3) 0%, transparent 50%),
-      radial-gradient(ellipse at 80% 20%, rgba(26,107,138,0.4) 0%, transparent 50%);
+    background: linear-gradient(
+      to bottom,
+      rgba(13,59,79,0.55) 0%,
+      rgba(26,107,138,0.4) 30%,
+      rgba(232,115,74,0.35) 70%,
+      rgba(212,168,67,0.5) 100%
+    );
   }
 
   .hero-content { position: relative; z-index: 1; }
